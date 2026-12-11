@@ -4,9 +4,10 @@ import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angula
 import { RouterLink } from '@angular/router';
 import { StudyService } from '../../study.service';
 import { AuthService } from '../../core/auth.service';
-import { RecruitmentStatus, SearchFilters, SexChoice, StudySummary } from '../../study.model';
+import { RecruitmentStatus, SearchFilters, SexChoice, StudySummary, StudySearchResponse } from '../../study.model';
 import { HttpErrorResponse } from '@angular/common/http';
 import { SavedStudyService } from '../../saved-study.service';
+import { SearchStateService } from './search-state.service';
 
 
 type FieldName = 'condition' | 'keyword' | 'zip' | 'radiusMiles' | 'age';
@@ -23,6 +24,7 @@ export class Search {
   private studyService = inject(StudyService);
   private auth = inject(AuthService);
   private savedService = inject(SavedStudyService);
+  private searchState = inject(SearchStateService);
 
 
   //the form itself
@@ -60,6 +62,10 @@ export class Search {
   loginPromptFor = signal<string | null>(null); //holds NCT ID
   notice = signal<string | null>(null);
 
+
+
+
+
   constructor() {
     //fill the check boxes from the DB
     this.studyService.getStatuses().subscribe({
@@ -75,7 +81,24 @@ export class Search {
         }
       })
     }
+    
+    //restore values from last search when a user goes back
+    const saved = this.searchState;
+    if(saved.activeFilters && saved.lastResponse) {
+      //puts filter values back in the form fields
+      this.form.patchValue(saved.formValue);
+      this.selectedStatuses.set(new Set(saved.statuses)); //reticks the checkboxes
+      this.activeFilters = saved.activeFilters; //next/previous page will use the same filters as the last search
+      this.tokens = [...saved.tokenHistory];
+      this.pageIndex.set(saved.pageIndex);
+      this.showResponse(saved.lastResponse); //redisplay results w/no server call
+
+    }
   }
+
+
+
+
 
   //status checkboxes ======================================================
   
@@ -143,7 +166,8 @@ export class Search {
   }
 
   clearFilters(): void {
-    this.form.reset({radiusMiles: 1000, sex: 'ANY'});
+    this.searchState.clear();
+    this.form.reset({radiusMiles: 50, sex: 'ANY'});
     this.selectedStatuses.set(new Set());
   }
 
@@ -161,6 +185,14 @@ export class Search {
     this.fetchPage();
   }
 
+
+  private showResponse(res: StudySearchResponse): void {
+    this.results.set(res.studies);
+    this.totalCount.set(res.totalCount);
+    this.nextToken.set(res.nextPageToken ?? null);
+  }
+
+
   private fetchPage(): void {
     if(!this.activeFilters) return;
 
@@ -169,10 +201,16 @@ export class Search {
 
     this.studyService.search(this.activeFilters, this.tokens[this.pageIndex()]).subscribe({
       next: (res) => {
-        this.results.set(res.studies);
-        this.totalCount.set(res.totalCount);
-        this.nextToken.set(res.nextPageToken ?? null);
+        this.showResponse(res);
         this.loading.set(false);
+        //remember the search state so if the user navigates away and back the results will be restored
+        this.searchState.formValue = this.form.getRawValue();
+        this.searchState.statuses = [...this.selectedStatuses()];
+        this.searchState.activeFilters = this.activeFilters;
+        this.searchState.lastResponse = res;
+        this.searchState.pageIndex = this.pageIndex();
+        this.searchState.tokenHistory = [...this.tokens];
+
       },
       error: (err: HttpErrorResponse) => {
         this.loading.set(false);
@@ -181,6 +219,8 @@ export class Search {
       }
     });
   }
+
+
 
   //take the error message received from the back end and make it readable for the user
   private messageFrom(err: HttpErrorResponse): string {

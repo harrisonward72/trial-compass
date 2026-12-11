@@ -1,0 +1,17 @@
+.detail { max-width: 800px; margin: 0 auto; padding: 16px; }
+.back { display: inline-block; margin-bottom: 12px; }
+h1 { margin: 8px 0 4px; }
+.nct, .muted { color: #666; }
+section { margin: 24px 0; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.facts div { background: #f4f7fb; border-radius: 8px; padding: 10px 12px; }
+.facts strong { display: block; font-size: 0.8rem; color: #555; }
+.chip { display: inline-block; background: #e1effe; border-radius: 16px; padding: 4px 12px; margin: 0 6px 6px 0; }
+/* pre-wrap keeps the line breaks and bullet lists in the government's text */
+.text { white-space: pre-wrap; line-height: 1.5; }
+.button { display: inline-block; background: #1f4e79; color: #fff; padding: 10px 16px; border-radius: 6px; text-decoration: none; }
+.disclaimer { margin-top: 24px; font-size: 0.85rem; color: #666; }
+.error { color: #b00020; }
+.save-area { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 12px 0 8px; }
+.saved-label { color: #1b6e3c; font-weight: 600; }
+.notice { flex-basis: 100%; margin: 4px 0 0; }

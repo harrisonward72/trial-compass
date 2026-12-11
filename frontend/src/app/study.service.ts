@@ -1,7 +1,7 @@
 import { HttpClient, HttpParams } from "@angular/common/http";
 import { inject, Injectable } from "@angular/core";
 import { Observable } from "rxjs";
-import { RecruitmentStatus, SearchFilters, StudySearchResponse } from "./study.model";
+import { RecruitmentStatus, SearchFilters, StudySearchResponse, TrialDetail } from "./study.model";
 import { environment } from "../environments/environment";
 
 
@@ -43,5 +43,10 @@ export class StudyService {
 
         return this.http.get<StudySearchResponse>(`${environment.apiUrl}/studies/search`, {params});
 
+    }
+
+    //get the study details for a specific study, public endpoint so no auth needed
+    getTrialDetails(nctId: string): Observable<TrialDetail> {
+        return this.http.get<TrialDetail>(`${environment.apiUrl}/studies/${nctId}`);
     }
 }

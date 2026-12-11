@@ -28,13 +28,9 @@
             <span class="nct">{{ item.nctId }}</span>
           </div>
           <h2>
-            <a
-              [href]="'https://clinicaltrials.gov/study/' + item.nctId"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {{ item.title }}</a
-            >
+            <a [routerLink]="['/trial-detail', item.nctId]">
+              {{ item.title }}
+            </a>
           </h2>
 
           <div class="controls">

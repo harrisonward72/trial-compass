@@ -1,7 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
-import { RouterLink, Router } from '@angular/router';
+import { Router } from '@angular/router';
 
 import { AuthService } from '../../core/auth.service';
 
@@ -9,7 +9,7 @@ type FieldName = 'firstName' | 'email' | 'password';
 
 @Component({
   selector: 'app-register',
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule],
   templateUrl: './register.html',
   styleUrl: './register.css',
 })

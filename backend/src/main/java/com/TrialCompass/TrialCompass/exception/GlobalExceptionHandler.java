@@ -97,4 +97,12 @@ public class GlobalExceptionHandler {
         body.put("message", ex.getMessage());
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(body);
     }
+
+    //404 not found
+    @ExceptionHandler(StudyNotFoundException.class)
+    public ResponseEntity<Map<String, Object>> handleStudyNotFound(StudyNotFoundException ex) {
+        Map<String, Object> body = new LinkedHashMap<>();
+        body.put("message", ex.getMessage());
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(body);
+    }
 }

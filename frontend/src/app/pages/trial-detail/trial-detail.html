@@ -1,0 +1,180 @@
+<div class="detail">
+  <a href="/search" class="back" (click)="goBack($event)">Back to Search</a>
+
+  <!--State 1: still waiting for server-->
+  @if (loading()) {
+    <p>Loading trial details...</p>
+  }
+
+  <!--State 2: something went wrong-->
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+  <!--State 3: display data-->
+  @if (detail(); as d) {
+    <header>
+      @if (isSaved()) {
+        <span class="saved-label">Saved</span>
+        <a routerLink="/dashboard">View on your dashboard</a>
+      } @else {
+        <button type="button" (click)="saveTrial(d)" [disabled]="saving()">
+          {{ saving() ? 'Saving...' : 'Save to dashboard' }}
+        </button>
+      }
+
+      @if (isLoggedIn()) {
+        <a [routerLink]="['/brief', d.nctId]">Open trial brief</a>
+      }
+
+      @if (showLoginPrompt()) {
+        <p class="notice">
+          <a routerLink="/login">Log in</a> or <a routerLink="/register">create an account</a> to
+          save this trial to your dashboard.
+        </p>
+      }
+      @if (saveMessage()) {
+        <p class="notice">{{ saveMessage() }}</p>
+      }
+      <span class="badge">{{ prettyStatus(d.status) }}</span>
+      <h1>{{ d.title }}</h1>
+      <p class="nct">{{ d.nctId }}</p>
+    </header>
+
+    <!--key facts at a glance-->
+    <section class="facts">
+      <div>
+        <strong>Phase</strong><span>{{ prettyPhases(d.phases) }}</span>
+      </div>
+      <div>
+        <strong>Study type</strong><span>{{ prettyStatus(d.studyType) }}</span>
+      </div>
+      <div>
+        <strong>People enrolling</strong><span>{{ d.enrollment ?? 'Not Listed' }}</span>
+      </div>
+      <div>
+        <strong>Start</strong><span>{{ prettyDate(d.startDate) }}</span>
+      </div>
+      <div>
+        <strong>Main part ends</strong><span>{{ prettyDate(d.primaryCompletiondate) }}</span>
+      </div>
+      <div>
+        <strong>Sponsor</strong><span>{{ d.sponsor ?? 'Not Listed' }}</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>Summary</h2>
+      <p class="text">{{ d.briefSummary ?? 'No summary has been posted for this trial' }}</p>
+
+      @if (d.detailedDescription) {
+        <details>
+          <summary>Read the full description</summary>
+          <p class="text">{{ d.detailedDescription }}</p>
+        </details>
+      }
+    </section>
+
+    @if (d.conditions.length > 0) {
+      <section>
+        <h2>What is being tested</h2>
+        <ul>
+          @for (i of d.interventions; track $index) {
+            <li>
+              <strong>{{ i.name }}</strong>
+              @if (i.type) {
+                <span class="muted">({{ prettyStatus(i.type) }})</span>
+              }
+            </li>
+          }
+        </ul>
+      </section>
+    }
+
+    <section>
+      <h2>Who can participate</h2>
+      <p>
+        Ages: {{ d.eligibility.minumimAge ?? 'No minimum age listed' }} to
+        {{ d.eligibility.maximumAge ?? 'No maximum age listed' }}<br />
+        Gender: {{ prettySex(d.eligibility.sex) }}<br />
+        Healthy Volunteers:
+        {{
+          d.eligibility.healthyVolunteers === null
+            ? 'Not listed'
+            : d.eligibility.healthyVolunteers
+              ? 'Yes'
+              : 'No'
+        }}
+      </p>
+      @if (d.eligibility.criteria) {
+        <details>
+          <summary>Read the full criteria</summary>
+          <p class="text">{{ d.eligibility.criteria }}</p>
+        </details>
+      }
+    </section>
+
+    <section>
+      <h2>How to take part</h2>
+      <p>
+        You must contact the team conducting the study directly to ask about joining the study.
+        Always ask your own doctor before you decide to enroll in a study.
+      </p>
+      @for (c of d.contacts; track $index) {
+        <p>
+          <strong>{{ c.name ?? 'Study Contact' }}</strong>
+          @if (c.role) {
+            <span class="muted"> ({{ prettyStatus(c.role) }})</span>
+          }
+          <br />
+          @if (c.phone) {
+            <a [href]="'tel:' + c.phone">{{ c.phone }}</a
+            ><br />
+          }
+          @if (c.email) {
+            <a [href]="'mailto:' + c.email">{{ c.email }}</a>
+          }
+        </p>
+      } @empty {
+        <p class="muted">
+          No contact information is listed. Check the official government website for more details.
+        </p>
+      }
+    </section>
+
+    <section>
+      <h2>Locations ({{ d.locationCount }})</h2>
+      <ul>
+        @for (l of d.locations; track $index) {
+          <li>
+            {{ l.facility ?? 'Site' }}: {{ l.city }}
+            @if (l.state) {
+              , {{ l.state }}
+            }
+            , {{ l.country }}
+            @if (l.status) {
+              <span class="muted"> - {{ prettyStatus(l.status) }}</span>
+            }
+          </li>
+        }
+      </ul>
+      @if (d.locationCount > d.locations.length) {
+        <p class="muted">
+          Showing {{ d.locations.length }} of {{ d.locationCount }}. See official page for full
+          list.
+        </p>
+      }
+    </section>
+
+    <a class="button" [href]="d.studyUrl" target="_blank" rel="noopener noreferrer">
+      View the official listing on ClinicalTrials.gov
+    </a>
+
+    <p class="disclaimer">
+      Trial compass shows information in a clean and easy to manage format. The information is
+      pulled from the official ClinicalTrials.gov website and does not substitute medical advice.
+      Talk with your doctor before making any decisions about your health or enrolling in a clinical
+      trial.
+    </p>
+  }
+</div>
