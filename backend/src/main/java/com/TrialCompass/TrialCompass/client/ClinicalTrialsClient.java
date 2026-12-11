@@ -9,8 +9,10 @@ import org.slf4j.Logger;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.client.JdkClientHttpRequestFactory;
 import org.springframework.stereotype.Component;
+import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
+import tools.jackson.databind.JsonNode;
 
 import java.net.http.HttpClient;
 import java.time.Duration;
@@ -142,6 +144,8 @@ public class ClinicalTrialsClient {
             vars.put("pageToken", c.pageToken());
         }
 
+        log.info("Calling the API: {} {}", url, vars);
+
         try {
             return restClient.get().uri(url.toString(), vars).retrieve().body(Response.class);
         } catch (RestClientException e) {
@@ -150,6 +154,21 @@ public class ClinicalTrialsClient {
             throw new ExternalServiceException("The clinical trials database is temporarily unavailable, try again soon", e);
         }
 
+    }
+
+    public JsonNode fetchStudy(String nctId) {
+        try {
+            return restClient.get()
+                    .uri("https://clinicaltrials.gov/api/v2/studies/{nctId}", nctId)
+                    .retrieve()
+                    .body(JsonNode.class);
+        } catch (HttpClientErrorException.NotFound e) {
+            return null; //catches a missing trial and throws a 404 not found
+        } catch (RestClientException e) {
+            //error message that shows if the gov api website is down
+            log.error("ClinicalTrials.gov study request failed : {}", e.getMessage());
+            throw new ExternalServiceException("The clinical trials database is temporarily unavailable, try again later", e);
+        }
     }
 
 }

@@ -39,7 +39,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/ping", "/api/auth/**").permitAll()
                         //public feature - user does not have to be logged in to search -- read only
-                        .requestMatchers(HttpMethod.GET, "/api/studies/search", "/api/studies/statuses").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/studies/search", "/api/studies/statuses", "/api/studies/NCT*").permitAll()
                         .anyRequest().authenticated()
                 )
                 //this makes so bad login returns 401

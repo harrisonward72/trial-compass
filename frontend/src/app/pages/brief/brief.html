@@ -1,0 +1,140 @@
+<div class="sheet">
+  <!--make the controls visible on the screen but go away when printing-->
+  <div class="no-print controls">
+    <a routerLink="/dashboard">Back</a>
+    <button type="button" (click)="print()">Print or save as a PDF</button>
+  </div>
+
+  @if (loading()) {
+    <p>Building your brief...</p>
+  }
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+  @if (data(); as d) {
+    <p class="eyebrow">Trial Compass · Trial Brief · prepared {{ today | date: 'mediumDate' }}</p>
+    <h1>{{ d.detail.title }}</h1>
+    <p class="meta">
+      {{ d.detail.nctId }} · Status: <strong>{{ prettyStatus(d.detail.status) }}</strong>
+    </p>
+
+    <h2>Overview</h2>
+    <table class="glance">
+      <tbody>
+        <tr>
+          <th>Conditions</th>
+          <td>{{ d.detail.conditions.join(', ') || 'Not listed' }}</td>
+        </tr>
+        <tr>
+          <th>Phase</th>
+          <td>{{ prettyPhases(d.detail.phases) }}</td>
+        </tr>
+        <tr>
+          <th>Starts</th>
+          <td>{{ prettyDate(d.detail.startDate) }}</td>
+        </tr>
+        <tr>
+          <th>Main Part Ends</th>
+          <td>{{ prettyDate(d.detail.primaryCompletiondate) }}</td>
+        </tr>
+        <tr>
+          <th>People Enrolling</th>
+          <td>{{ d.detail.enrollment ?? 'Not specified' }}</td>
+        </tr>
+        <tr>
+          <th>Run By</th>
+          <td>{{ d.detail.sponsor ?? 'Not Listed' }}</td>
+        </tr>
+      </tbody>
+    </table>
+    @if (phaseMeaning(d.detail.phases); as meaning) {
+      <p class="small">What the phase means: {{ meaning }}</p>
+    }
+
+    <h2>Summary</h2>
+    <p class="text">{{ d.detail.briefSummary ?? 'No summary available.' }}</p>
+    @if (d.detail.interventions.length > 0) {
+      <h2>What is being tested</h2>
+      <ul>
+        @for (i of d.detail.interventions; track $index) {
+          <li>
+            <strong>{{ i.name }}</strong>
+            @if (i.type) {
+              ({{ prettyStatus(i.type) }})
+            }
+          </li>
+        }
+      </ul>
+    }
+
+    <h2>Who can join</h2>
+    <p>
+      Ages: {{ d.detail.eligibility.minumimAge ?? 'No minimum' }} to
+      {{ d.detail.eligibility.maximumAge ?? 'No maximum' }}. Gender:
+      {{ d.detail.eligibility.sex ?? 'Not specified' }}. Healthy Volunteers:
+      {{
+        d.detail.eligibility.healthyVolunteers === null
+          ? 'Not specified'
+          : d.detail.eligibility.healthyVolunteers
+            ? 'Yes'
+            : 'No'
+      }}.
+    </p>
+    <p class="small">The full inclusion and exclusion list is on the official page below</p>
+
+    <h2>Who to contact</h2>
+    @for (c of d.detail.contacts; track $index) {
+      <p>
+        {{ c.name ?? 'Study Contact' }}
+        @if (c.phone) {
+          | {{ c.phone }}
+        }
+        @if (c.email) {
+          | {{ c.email }}
+        }
+      </p>
+    } @empty {
+      <p class="small">No central contact is listed. The the official page for more information.</p>
+    }
+
+    <!--private section only to be shown if the trial is saved-->
+    @if (d.mine; as mine) {
+      <h2>My tracking</h2>
+      <p>
+        Status: <strong>{{ prettyStatus(mine.trackingStatusCode) }}</strong> | Follow up date:
+        <strong>{{ mine.followUpDate ? prettyDate(mine.followUpDate) : 'Not specified' }}</strong>
+      </p>
+      @if (d.notes.length > 0) {
+        <ul>
+          @for (n of d.notes; track n.id) {
+            <li>
+              {{ n.body }}
+              <span class="small">({{ prettyDate(n.createdAt | date: 'mediumDate') }})</span>
+            </li>
+          }
+        </ul>
+      } @else {
+        <p class="small">No notes available.</p>
+      }
+    }
+
+    <h2>Questions for my care team</h2>
+    <ul>
+      @for (q of questions; track q) {
+        <li>{{ q }}</li>
+      }
+    </ul>
+    <!--blank lines to write on when printed-->
+    <div class="lines"></div>
+    <div class="lines"></div>
+    <div class="lines"></div>
+
+    <p class="small footer">
+      Source: <a [href]="d.detail.studyUrl">{{ d.detail.studyUrl }}</a
+      ><br />
+      Information comes from ClinicalTrials.gov and may change. This sheet is not medical advice.
+      Talk with your care team before joining a study.
+    </p>
+  }
+</div>

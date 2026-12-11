@@ -54,7 +54,7 @@ public class StudySearchService {
         //location is only used if a zipcode is entered
         GeoPoint geo = null;
         int radius = request.radiusMiles() != null ? request.radiusMiles() : DEFAULT_RADIUS_MILES;
-        if(request.zip() != null && request.zip().isBlank()) {
+        if(request.zip() != null && !request.zip().isBlank()) {
             geo = geocodingService.lookup(request.zip().trim());
         }
 

@@ -41,3 +41,57 @@ export interface SearchFilters {
     statuses: string[];
     pageSize: number;
 }
+
+export interface TrialIntervention {
+    type: string | null;
+    name: string | null;
+    description: string | null;
+}
+
+export interface TrialEligibility {
+    criteria: string | null;
+    minumimAge: string | null;
+    maximumAge: string | null;
+    sex: string | null;
+    healthyVolunteers: boolean | null;
+}
+
+
+export interface TrialContact {
+    name: string | null;
+    role: string | null;
+    phone: string | null;
+    email: string | null;
+}
+
+export interface TrialLocation {
+    facility: string | null;
+    city: string | null;
+    state: string | null;
+    country: string | null;
+    status: string | null;
+    contact: TrialContact[];
+}
+
+export interface TrialDetail {
+    nctId: string;
+    title: string;
+    officialTitle: string | null;
+    status: string;
+    sponsor: string | null;
+    briefSummary: string | null;
+    detailedDescription: string | null;
+    conditions: string[];
+    studyType: string | null;
+    phases: string[];
+    enrollment: number | null;
+    startDate: string | null;
+    primaryCompletiondate: string | null;
+    completionDate: string | null;
+    interventions: TrialIntervention[];
+    eligibility: TrialEligibility;
+    contacts: TrialContact[];
+    locations: TrialLocation[];
+    locationCount: number;
+    studyUrl: string;
+}

@@ -4,12 +4,12 @@ package com.TrialCompass.TrialCompass.controller;
 import com.TrialCompass.TrialCompass.DTO.RecruitmentStatusResponse;
 import com.TrialCompass.TrialCompass.DTO.StudySearchRequest;
 import com.TrialCompass.TrialCompass.DTO.StudySearchResponse;
+import com.TrialCompass.TrialCompass.DTO.TrialDetail;
 import com.TrialCompass.TrialCompass.service.StudySearchService;
+import com.TrialCompass.TrialCompass.service.TrialDetailService;
 import jakarta.validation.Valid;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import jakarta.validation.constraints.Pattern;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -18,9 +18,11 @@ import java.util.List;
 public class StudyController {
 
     private final StudySearchService searchService;
+    private final TrialDetailService trialDetailService;
 
-    public StudyController(StudySearchService searchService) {
+    public StudyController(StudySearchService searchService, TrialDetailService trialDetailService) {
         this.searchService = searchService;
+        this.trialDetailService = trialDetailService;
     }
 
     //get query params - @ModelAttribute fills the record from the query string
@@ -34,4 +36,11 @@ public class StudyController {
     public List<RecruitmentStatusResponse> statuses(){
         return searchService.getStatuses();
     }
+
+    //for the specific trial details page where the trial nctId comes in calls the service to handle the logic and returns the data to browser
+    @GetMapping("/{nctId}")
+    public TrialDetail detail(@PathVariable @Pattern(regexp = "^NCT\\d{8}$", message = "Invalid trial ID") String nctId) {
+        return trialDetailService.getDetail(nctId);
+    }
+
 }

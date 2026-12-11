@@ -8,17 +8,21 @@ import { AuthService } from './core/auth.service';
 import { Search } from './pages/search/search';
 import { homeRedirectGuard } from './core/home.guard';
 import { Reports } from './pages/reports/reports';
+import { TrialDetailPage } from './pages/trial-detail/trial-detail';
+import { Brief } from './pages/brief/brief';
 
 export const routes: Routes = [
     //auth service evaluates if logged in or not, if not goes to search page, if they are they go to their dashboard
     {path: '', pathMatch: 'full', canActivate:[homeRedirectGuard], children: []},
     {path: 'search', component: Search},
+    {path: 'trial-detail/:nctId', component: TrialDetailPage},
     {path: 'login', component: Login},
     {path: 'register', component: Register},
     //runs the authgaurd before activating this page to check if a user is logged in
     {path: 'reports', component: Reports, canActivate: [authGuard]},
     //runs the authgaurd before activating this page to check if a user is logged in
     {path: 'dashboard', component: Dashboard, canActivate: [authGuard]},
+    {path: 'brief/:nctId', component: Brief, canActivate: [authGuard]},
     //unrecognized url sends people to the first path evaluation at the top
     {path: '**', redirectTo: ''},
 
