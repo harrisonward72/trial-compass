@@ -7,6 +7,12 @@
   @if (notice()) {
     <p class="notice" role="status">{{ notice() }}</p>
   }
+
+  <button type="button" (click)="goCompare()" [disabled]="compareIds().size < 2">
+    Compare selected ({{ compareIds().size }})
+  </button>
+  <span class="muted">Tick 2 or 3 trials to compare them side by side</span>
+
   @if (loading()) {
     <p>Loading your saved trials...</p>
   } @else if (items().length === 0) {
@@ -32,6 +38,16 @@
               {{ item.title }}
             </a>
           </h2>
+
+          <label class="compare-box">
+            <input
+              type="checkbox"
+              [checked]="compareIds().has(item.nctId)"
+              [disabled]="!compareIds().has(item.nctId) && compareIds().size >= MAX_COMPARE"
+              (change)="toggleCompare(item.nctId)"
+            />
+            Compare
+          </label>
 
           <div class="controls">
             <div class="control">

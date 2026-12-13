@@ -1,0 +1,69 @@
+<div class="compare">
+  <a routerLink="/dashboard" class="no-print">Back to dashboard</a>
+  <h1>Compare trials</h1>
+
+  @if (loading()) {
+    <p>Loading trials...</p>
+  }
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+  @if (missing().length > 0) {
+    <p class="muted">Could not load: {{ missing().join(', ') }}</p>
+  }
+
+  @if (trials().length >= 2) {
+    <div class="no-print actions">
+      <button type="button" (click)="print()">Print</button>
+      <button type="button" (click)="downloadPdf()" [disabled]="makingPdf()">
+        {{ makingPdf() ? 'Preparing PDF...' : 'Download PDF' }}
+      </button>
+    </div>
+
+    <label class="toggle">
+      <input
+        type="checkbox"
+        [checked]="onlyDifferences()"
+        (change)="onlyDifferences.set($any($event.target).checked)"
+      />
+      Show only differences
+    </label>
+  }
+
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th></th>
+          @for (t of trials(); track t.nctId) {
+            <th>
+              <a [routerLink]="['/trials', t.nctId]">{{ t.title }}</a>
+              <div class="muted">{{ t.nctId }}</div>
+            </th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of tableRows(); track row.label) {
+          <!--Rows where there are differences get a highlighted class-->
+          <tr [class.differs]="row.differs">
+            <th scope="row">{{ row.label }}</th>
+            @for (v of row.values; track $index) {
+              <td>{{ v }}</td>
+            }
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="4" class="muted">These trials match on everything shown here.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <p class="disclaimer">
+    Information comes from CliniclaTrials.gov and is not medical advise. Always check with your
+    doctor first before making a medical decision.
+  </p>
+</div>
