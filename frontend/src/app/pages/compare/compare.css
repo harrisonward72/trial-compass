@@ -1,0 +1,20 @@
+.compare { max-width: 1000px; margin: 0 auto; padding: 16px; }
+.back { display: inline-block; margin-bottom: 12px; }
+.scroll { overflow-x: auto; }                       /* sideways scroll on narrow screens */
+table { border-collapse: collapse; width: 100%; min-width: 560px; }
+th, td { border: 1px solid #d5dbe3; padding: 8px 10px; text-align: left; vertical-align: top; }
+thead th { background: #f4f7fb; }
+tbody th { width: 160px; background: #fafbfc; font-weight: 600; }
+tr.differs td { background: #fff8e1; }              /* a soft highlight on rows that differ */
+.toggle { display: inline-block; margin: 8px 0 12px; }
+.muted { color: #666; font-size: 0.85rem; }
+.error { color: #b00020; }
+.disclaimer { margin-top: 20px; font-size: 0.85rem; color: #666; }
+.actions { display: flex; gap: 8px; margin: 8px 0 12px;}
+
+@media print{
+    .scroll {overflow:visible;}
+    table {min-width: 0; font-size: 0.8rem;}
+    tr.differs td{background: #fff8e1; -webkit-print-color-adjust:exact; print-color-adjust: exact;}
+    tr{break-inside: avoid;}
+}
