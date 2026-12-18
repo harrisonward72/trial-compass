@@ -25,7 +25,7 @@ public class WatchedCondition extends BaseEntity{
 
     protected WatchedCondition(){}
 
-    public WatchedCondition(User user, String term, boolean recruitingOnly, Instant lastCheckedAt) {
+    public WatchedCondition(User user, String term, boolean recruitingOnly) {
         this.user = user;
         this.term = term;
         this.recruitingOnly = recruitingOnly;
