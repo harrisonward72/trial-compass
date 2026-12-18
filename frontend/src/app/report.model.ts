@@ -1,24 +1,45 @@
 //shape of report objects to match java records
 
 export interface ReportInfo {
-    type: string; //follow ups - for example
-    title: string;
-    description: string;
+  type: string; //follow ups - for example
+  title: string;
+  description: string;
 }
 
 export interface ReportResult {
-    type: string;
-    title: string;
-    description: string;
-    generatedAt: string;
-    columns: string[];
-    rows: string [][];
-    rowCount: number;
+  type: string;
+  title: string;
+  description: string;
+  generatedAt: string;
+  columns: string[];
+  rows: string[][];
+  rowCount: number;
 }
 
 export interface ReportFilters {
-    keyword: string;
-    trackingStatus: string;
-    from: string;
-    to: string; 
+  keyword: string;
+  trackingStatus: string;
+  from: string;
+  to: string;
+}
+
+export interface NotificationSettings {
+  emailEnabled: boolean;
+  notifyStatusChange: boolean;
+  notifyNewTrials: boolean;
+  accountEmail: String;
+  conditions: WatchedConditions[];
+  maxConditions: number;
+}
+
+export interface WatchedConditions {
+  id: number;
+  term: string;
+  recruitingOnly: boolean;
+}
+
+export interface updatePreferencesRequest {
+  emailEnabled: boolean;
+  notifyStatusChange: boolean;
+  notifyNewTrials: boolean;
 }

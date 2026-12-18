@@ -1,0 +1,54 @@
+.settings {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 16px;
+}
+
+section { 
+    margin: 24px 0;
+}
+
+label {
+    display: block;
+    margin: 8px 0;
+}
+
+.muted {
+    color: #666;
+    font-size: 0.85 rem;
+}
+
+.error {
+    color: #b00020;
+}
+
+.conditions {
+    list-style: none;
+    padding: 0;
+}
+
+.conditions li {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 6px 0;
+    border-bottom: 1px solid #e3e7ee ;
+}
+
+.conditions li span:first-child {
+    font-weight: 600;
+}
+
+.conditions button {
+    margin-left: auto;
+}
+
+form input[type='text'] {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 6px;
+}
+
+.privacy {
+    margin-top: 24px;
+}

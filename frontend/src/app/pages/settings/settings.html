@@ -1,0 +1,84 @@
+<div class="settings">
+  <h1>Notification Settings</h1>
+
+  @if (loading()) {
+    <p>Loading your settings...</p>
+  }
+  @if (errorMessage()) {
+    <p class="error">{{ errorMessage() }}</p>
+  }
+
+  @if (settings(); as s) {
+    <section>
+      <h2>How you hear from us</h2>
+
+      <label>
+        <input
+          type="checkbox"
+          [checked]="s.emailEnabled"
+          [disabled]="saving()"
+          (change)="toggle('emailEnabled', $event)"
+        />
+        Email me when something changes
+      </label>
+      <p class="muted">Emails go to {{ s.accountEmail }}. Email delivery is still being set up.</p>
+
+      <label>
+        <input
+          type="checkbox"
+          [checked]="s.notifyNewTrials"
+          [disabled]="saving()"
+          (change)="toggle('notifyNewTrials', $event)"
+        />
+        Tell me when a new trial is posted for a condition I follow.
+      </label>
+    </section>
+
+    <section>
+      <h2>Conditions you follow ({{ s.conditions.length }} of {{ s.maxConditions }})</h2>
+
+      <ul class="conditions">
+        @for (c of s.conditions; track c.id) {
+          <li>
+            <span>{{ c.term }}</span>
+            <span class="muted">{{
+              c.recruitingOnly ? ' recruiting trials only' : ' all trials'
+            }}</span>
+            <button type="button" (click)="removeCondition(c.id)" [disabled]="saving()">
+              Remove
+            </button>
+          </li>
+        } @empty {
+          <li class="muted">You are not following any conditions yet.</li>
+        }
+      </ul>
+
+      <!--only offers form is there is room to add more conditions-->
+      @if (s.conditions.length < s.maxConditions) {
+        <form [formGroup]="conditionForm" (ngSubmit)="addCondition()">
+          <label for="term">Add a condition to track</label>
+          <input id="term" type="text" formControlName="term" placeholder="e.g. hypertension" />
+          @if (termError()) {
+            <p class="error">{{ termError() }}</p>
+          }
+
+          <label>
+            <input type="checkbox" formControlName="recruitingOnly" />
+            Only trials that are currently recruiting.
+          </label>
+
+          <button type="submit" [disabled]="saving()">Follow Condition</button>
+        </form>
+      } @else {
+        <p class="muted">
+          You are following the maximum number of conditions. Remove one to add another.
+        </p>
+      }
+    </section>
+
+    <p class="muted privacy">
+      We use the conditions you enter only to look for new trials for you. Remove them at any time.
+      Trial Compass is not medical advice.
+    </p>
+  }
+</div>
