@@ -1,0 +1,6 @@
+<a routerLink="/notifications" class="bell" aria-label="Notifications">
+  🔔
+  @if (service.unreadCount() > 0) {
+    <span class="badge">{{ service.unreadCount() > 99 ? '99+' : service.unreadCount() }}</span>
+  }
+</a>

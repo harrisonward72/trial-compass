@@ -1,0 +1,46 @@
+<div class="notifications">
+  <div class="header">
+    <h1>Notifications</h1>
+    @if (hasUnread()) {
+      <button type="button" (click)="markAllRead()">Mark all as read</button>
+    }
+  </div>
+
+  @if (loading()) {
+    <p>Loading...</p>
+  }
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+  <ul>
+    @for (n of items(); track n.id) {
+      <!--class.unread add the unread css only when n.read is false-->
+      <li [class.unread]="!n.read">
+        <div class="meta">
+          <span class="tag">{{ typeLabel(n.type) }}</span>
+          <span class="muted">{{ n.createdAt | date: 'mediumDate' }}</span>
+        </div>
+        <strong>{{ n.title }}</strong>
+        <p>{{ n.message }}</p>
+
+        <div class="actions">
+          <!--opening the trial marks the notification read-->
+          @if (n.nctId) {
+            <a [routerLink]="['/trials', n.nctId]" (click)="markRead(n)">View trial</a>
+          }
+          @if (!n.read) {
+            <button type="button" (click)="markRead(n)">Mark as read</button>
+          }
+        </div>
+      </li>
+    } @empty {
+      @if (!loading() && !error()) {
+        <li class="muted">
+          Nothing yet. When a trial you saved changes status, or a new trial appers for a condition
+          you follow it will show up here.
+        </li>
+      }
+    }
+  </ul>
+</div>

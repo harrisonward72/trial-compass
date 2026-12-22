@@ -12,6 +12,7 @@ import { TrialDetailPage } from './pages/trial-detail/trial-detail';
 import { Brief } from './pages/brief/brief';
 import { ComparePage } from './pages/compare/compare';
 import { Settings } from './pages/settings/settings';
+import { Notifications } from './pages/notifications/notifications';
 
 export const routes: Routes = [
   //auth service evaluates if logged in or not, if not goes to search page, if they are they go to their dashboard
@@ -28,6 +29,7 @@ export const routes: Routes = [
   //dashboard is the only entrypoint for comparepage which is already protected so no authguard needed
   { path: 'compare', component: ComparePage },
   { path: 'settings', component: Settings, canActivate: [authGuard] },
+  { path: 'notifications', component: Notifications, canActivate: [authGuard] },
   //unrecognized url sends people to the first path evaluation at the top
   { path: '**', redirectTo: '' },
 ];

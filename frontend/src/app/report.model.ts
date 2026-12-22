@@ -43,3 +43,13 @@ export interface updatePreferencesRequest {
   notifyStatusChange: boolean;
   notifyNewTrials: boolean;
 }
+
+export interface AppNotification {
+  id: number;
+  type: 'STATUS_CHANGE' | 'NEW_TRIAL';
+  nctId: string | null;
+  title: string;
+  message: string;
+  createdAt: string;
+  read: boolean;
+}

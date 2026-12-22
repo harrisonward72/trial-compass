@@ -1,0 +1,55 @@
+.notifications {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 16px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+
+}
+
+li {
+    padding: 12px;
+    border-bottom: 1px solid #e3e7ee;
+}
+
+li.unread {
+    background: #eef4ff;
+    border-left: 4px solid #2f6fed;
+}
+
+.meta {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    font-size: 0.8rem;
+}
+
+.tag {
+    background: #e3e733;
+    border-radius: 4px;
+    padding: 1px 6px;
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-top: 6px;
+}
+
+.muted {
+    color: #666;
+}
+
+.error {
+    color: #b00020;
+}

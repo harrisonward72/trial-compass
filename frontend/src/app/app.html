@@ -4,6 +4,7 @@
   <nav>
     @if (auth.user(); as user) {
       <span>Hi, {{ user.firstName }}</span>
+      <app-notification-bell />
       <a routerLink="/search">Search</a>
       <a routerLink="/dashboard">My trials</a>
       <a routerLink="/reports">Reports</a>
