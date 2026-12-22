@@ -1,4 +1,6 @@
 package com.TrialCompass.TrialCompass.DTO;
 
-public record UnreadCountResponse() {
+public record UnreadCountResponse(
+        Long count
+) {
 }

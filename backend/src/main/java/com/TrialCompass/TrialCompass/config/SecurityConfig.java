@@ -37,6 +37,7 @@ public class SecurityConfig {
                 //server does not create a session, requests must carry their own token
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
+                        .requestMatchers("/error").permitAll()
                         .requestMatchers("/api/ping", "/api/auth/**").permitAll()
                         //public feature - user does not have to be logged in to search -- read only
                         .requestMatchers(HttpMethod.GET, "/api/studies/search", "/api/studies/statuses", "/api/studies/NCT*").permitAll()
